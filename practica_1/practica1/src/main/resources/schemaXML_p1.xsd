@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" 
+targetNamespace="http://www.unican.es/ss/schemaXML_p1" 
+xmlns:tns="http://www.unican.es/ss/schemaXML_p1" 
+elementFormDefault="qualified">
+
+<!-- TIPOS AUXILIARES-->
+
+	<!-- TIPOS SIMPLES-->
+		<simpleType name="DNI">
+			<restriction base="string">
+				<length value="9"/>
+			</restriction>
+		</simpleType>
+		
+		<simpleType name="EMAIL">
+			<restriction base="string">
+				<pattern value="\w+([-+.']\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*"/> <!-- Esto no es SEGURO-->
+			</restriction>
+		</simpleType>
+		
+		<simpleType name="MATRICULA">
+			<restriction base="string">
+				<pattern value="[0-9][0-9][0-9][0-9][A-Z][A-Z][A-Z]"/>
+			</restriction>
+		</simpleType>
+		
+		<simpleType name="IDENTIFICADOR">
+			<restriction base="string">
+				<pattern value="[A-Z][A-Z][A-Z][0-9][0-9][0-9][0-9][0-9][0-9]"/>
+			</restriction>
+		</simpleType>
+	<!-- TIPOS COMPUESTOS-->	
+		
+<!-- TIPOS COMPUSTOS-->	
+	<complexType name="VEHICULO">
+		<attribute name="matricula" type="tns:MATRICULA" use="required"/>
+		<attribute name="potencia" type="float" use="required"/>
+		<attribute name="usoProfesional" type="boolean" use="required"/>
+	</complexType>
+	
+	<complexType name="SEGURO">
+		<sequence>
+			<element name="VEHICULO" type ="tns:VEHICULO"
+			 maxOccurs="1"/>
+		</sequence>
+		<attribute name="identificador" type="ID" use="required"/>
+		<attribute name="precio" type="float" use="required"/>
+	</complexType>
+	
+	
+	<complexType name="SEGUROTERCEROS">
+		<complexContent>
+			<extension base="tns:SEGURO"></extension>
+		</complexContent>
+	</complexType>
+	
+	<complexType name="SEGUROTODORIESGO">
+		<complexContent>
+			<extension base="tns:SEGURO"></extension>
+		</complexContent>
+	</complexType>
+	
+	<complexType name="SEGUROTODORIESGOFRANQUICIA">
+		<complexContent>
+			<extension base="tns:SEGURO"></extension>
+		</complexContent>
+	</complexType>
+	
+	<complexType name="PARTE">
+		<sequence>
+			<element name="seguro" type="IDREF"
+			minOccurs="1" maxOccurs="1"/>
+		</sequence>
+		<attribute name="id" type="ID" use="required"/>
+		<attribute name="importeArreglo" type="float" use="required"/>
+		<attribute name="fechaAccidente" type="date" use="required"/>
+	</complexType>
+	
+	<complexType name="CLIENTE">
+		<sequence>
+			<element name="seguros" type="tns:SEGURO"
+			minOccurs="0" maxOccurs="unbounded"/>
+			<element name="partes" type="tns:PARTE"
+			minOccurs="0" maxOccurs="unbounded"/>
+		</sequence>
+		<attribute name="id" type="ID" use="required"/>
+		<attribute name="nombre" type="string" use="required"/>
+		<attribute name="dni" type="tns:DNI" use="required"/>
+		<attribute name="email" type="tns:EMAIL" use="required"/>
+	</complexType>
+	
+	
+	<complexType name="EMPRESA">
+		<sequence>
+			<element name="clientes" type="tns:CLIENTE"
+			minOccurs="0" maxOccurs="unbounded"/>
+			<!-- Aqui ponemos tns:CLIENTE porque una empresa tiene
+			clientes, y hay que definirlos-->
+			
+		</sequence>
+	</complexType>
+	
+	<element name="empresa" type="tns:EMPRESA"/>
+	
+</schema>

@@ -1,0 +1,60 @@
+<?xml version='1.0' encoding='UTF-8'?><!-- Published by JAX-WS RI (https://github.com/eclipse-ee4j/metro-jax-ws). RI's version is JAX-WS RI 2.3.5 git-revision#7ddc91f. --><xs:schema xmlns:tns="http://www.unican.es/ss/SSEstimacionParadasTUS" xmlns:xs="http://www.w3.org/2001/XMLSchema" version="1.0" targetNamespace="http://www.unican.es/ss/SSEstimacionParadasTUS">
+
+<xs:element name="DatosNoDisponibles" type="tns:DatosNoDisponibles"/>
+
+<xs:element name="ParadaNoValida" type="tns:ParadaNoValida"/>
+
+<xs:element name="getStop" type="tns:getStop"/>
+
+<xs:element name="getStopId" type="tns:getStopId"/>
+
+<xs:element name="getStopIdResponse" type="tns:getStopIdResponse"/>
+
+<xs:element name="getStopResponse" type="tns:getStopResponse"/>
+
+<xs:complexType name="getStop">
+<xs:sequence>
+<xs:element name="arg0" type="xs:string" minOccurs="0"/>
+<xs:element name="arg1" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="getStopResponse">
+<xs:sequence>
+<xs:element name="return" type="tns:timeEstimation" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="timeEstimation">
+<xs:sequence>
+<xs:element name="min1" type="xs:int"/>
+<xs:element name="min2" type="xs:int"/>
+<xs:element name="route" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="DatosNoDisponibles">
+<xs:sequence>
+<xs:element name="message" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="ParadaNoValida">
+<xs:sequence>
+<xs:element name="message" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="getStopId">
+<xs:sequence>
+<xs:element name="arg0" type="xs:string" minOccurs="0"/>
+<xs:element name="arg1" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="getStopIdResponse">
+<xs:sequence>
+<xs:element name="return" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+</xs:schema>

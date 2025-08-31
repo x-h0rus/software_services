@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<empresa xmlns:tns="http://www.unican.es/ss/schemaXML_p1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.unican.es/ss/schemaXML_p1 schemaXML_p1.xsd ">
+  
+  <clientes dni="11111111A" email="paco@gmail.com" id="c1" nombre="paco">
+    
+    <seguros identificador="s1" precio="342.5" xsi:type="SEGUROTERCEROS">
+      <VEHICULO matricula="1111AAA" potencia="95" usoProfesional="true"/>
+    </seguros>
+    
+    <seguros identificador="s2" precio="340" xsi:type="SEGUROTERCEROS">
+      <VEHICULO matricula="9999TTT" potencia="160" usoProfesional="false"/>
+    </seguros>
+    
+    <partes fechaAccidente="2001-01-01" id="p1" importeArreglo="145.36">
+      <seguro>s1</seguro>
+    </partes>
+    
+    <partes fechaAccidente="2001-01-01" id="p2" importeArreglo="145.36">
+      <seguro>s2</seguro>
+    </partes>
+  
+  </clientes>
+  
+  <clientes dni="22222222B" email="juan@gmail.com" id="c2" nombre="juan">
+    
+    <seguros identificador="s3" precio="1057.5" xsi:type="SEGUROTODORIESGO">
+      <VEHICULO matricula="2222BBB" potencia="305" usoProfesional="false"/>
+    </seguros>
+    
+    <partes fechaAccidente="2001-01-01" id="p3" importeArreglo="95.21">
+      <seguro>s3</seguro>
+    </partes>
+  
+  </clientes>
+  
+  <clientes dni="33333333C" email="manu@gmail.com" id="c3" nombre="manu">
+    
+    <seguros identificador="s4" precio="810" xsi:type="SEGUROTODORIESGOFRANQUICIA">
+      <VEHICULO matricula="3333CCC" potencia="140" usoProfesional="false"/>
+    </seguros>
+    
+    <partes fechaAccidente="2001-01-01" id="p4" importeArreglo="300">
+      <seguro>s4</seguro>
+    </partes>
+  
+  </clientes>
+</empresa>
